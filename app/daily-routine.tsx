@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 type DialogueLine = {
   speaker: "A" | "B";
@@ -905,7 +905,17 @@ export default function DailyRoutine() {
   const [showAnswer, setShowAnswer] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
   const [playingText, setPlayingText] = useState<string | null>(null);
+  const [justGenerated, setJustGenerated] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const generateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (generateTimerRef.current) {
+        clearTimeout(generateTimerRef.current);
+      }
+    };
+  }, []);
 
   const toggleStep = (step: number) => {
     setOpenSteps((prev) => ({
@@ -942,6 +952,15 @@ export default function DailyRoutine() {
     const nextTheme = buildRoutineFromKeyword(keywordInput);
     applyTheme(nextTheme);
     setOpenSteps({ 1: true, 2: true, 3: true });
+
+    if (generateTimerRef.current) {
+      clearTimeout(generateTimerRef.current);
+    }
+    setJustGenerated(true);
+    generateTimerRef.current = setTimeout(() => {
+      setJustGenerated(false);
+      generateTimerRef.current = null;
+    }, 1500);
   };
 
   const speakWithWebSpeech = (text: string) => {
@@ -1057,10 +1076,46 @@ export default function DailyRoutine() {
           />
           <button
             type="submit"
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#37352F] dark:bg-[#FFFFFFCF] px-4 py-2 text-sm font-medium text-white dark:text-[#191919] transition hover:bg-[#2F2D28] dark:hover:bg-white cursor-pointer"
+            className={`shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition active:scale-[0.98] cursor-pointer ${
+              justGenerated
+                ? "bg-[#0F7B6C] text-white hover:bg-[#0D6B5E]"
+                : "bg-[#37352F] dark:bg-[#FFFFFFCF] text-white dark:text-[#191919] hover:bg-[#2F2D28] dark:hover:bg-white"
+            }`}
           >
-            <span>30분 루틴 생성</span>
-            <span>🪄</span>
+            {justGenerated ? (
+              <>
+                <span>루틴 생성 완료</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-4 h-4"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </>
+            ) : (
+              <>
+                <span>30분 루틴 생성</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-4 h-4"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </>
+            )}
           </button>
         </form>
 

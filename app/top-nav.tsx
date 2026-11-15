@@ -70,14 +70,14 @@ export default function TopNav() {
         <button
           type="button"
           onClick={() => scrollToSection("intro")}
-          className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+          className="flex items-center gap-1.5 text-left cursor-pointer shrink-0"
         >
-          <span className="relative w-9 h-9 shrink-0">
+          <span className="relative w-11 h-11 shrink-0">
             <Image
               src="/character-logo.png"
               alt="친구할까 영어랑 캐릭터 로고"
               fill
-              sizes="36px"
+              sizes="44px"
               className="object-contain dark:invert"
               priority
             />
