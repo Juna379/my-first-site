@@ -951,7 +951,7 @@ export default function DailyRoutine() {
     e.preventDefault();
     const nextTheme = buildRoutineFromKeyword(keywordInput);
     applyTheme(nextTheme);
-    setOpenSteps({ 1: true, 2: true, 3: true });
+    setOpenSteps({ 1: true });
 
     if (generateTimerRef.current) {
       clearTimeout(generateTimerRef.current);
