@@ -1055,10 +1055,10 @@ export default function DailyRoutine() {
       <section className="p-4 sm:p-5 md:p-6 rounded-lg border border-[#E9E9E7] dark:border-[#2F2F2F] bg-[#F7F6F3] dark:bg-[#202020] text-left space-y-3.5 md:space-y-4">
         <div className="space-y-0.5">
           <h2 className="text-sm sm:text-base font-semibold text-[#37352F] dark:text-[#FFFFFFCF]">
-            오늘의 일상 키워드를 들려주세요
+            오늘의 이야기를 들려주세요
           </h2>
           <p className="text-xs sm:text-sm text-[#787774] dark:text-[#9B9A97]">
-            나만의 소소한 하루가 맞춤형 영어 회화 루틴으로 바뀝니다.
+            직접 입력하거나 아래 예시를 선택해 보세요. 나만의 30분 영어 루틴이 만들어집니다.
           </p>
         </div>
 

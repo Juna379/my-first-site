@@ -6,8 +6,8 @@ type NavSectionKey = "intro" | "keyword" | "steps" | "mission";
 
 const NAV_ITEMS: { key: NavSectionKey; label: string }[] = [
   { key: "intro", label: "소개" },
-  { key: "keyword", label: "일상 키워드" },
-  { key: "steps", label: "3단계 루틴" },
+  { key: "keyword", label: "루틴 만들기" },
+  { key: "steps", label: "3단계 학습" },
   { key: "mission", label: "스피킹 미션" },
 ];
 
