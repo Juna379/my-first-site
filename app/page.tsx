@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ContactForm from "./contact-form";
 import DailyRoutine from "./daily-routine";
 import TopNav from "./top-nav";
 
@@ -93,8 +92,26 @@ export default function Home() {
         {/* Daily Routine Keyword Input, Accordion Cards & Speaking Mission */}
         <DailyRoutine />
 
-        {/* Inquiry Form */}
-        <ContactForm />
+        {/* Epilogue Card */}
+        <section
+          aria-label="맺음말"
+          className="rounded-lg border border-[#E9E9E7] dark:border-[#2F2F2F] bg-[#F7F6F3] dark:bg-[#202020] px-5 py-7 sm:px-8 sm:py-9 text-center space-y-3"
+        >
+          <h2 className="text-sm sm:text-base font-semibold text-[#37352F] dark:text-[#FFFFFFCF] break-keep">
+            조금씩, 함께 채워가는 영어 공간 ☕
+          </h2>
+          <div className="space-y-1 text-xs sm:text-sm leading-relaxed text-[#787774] dark:text-[#9B9A97] break-keep">
+            <p>
+              매일 30분씩 스스로 영어 공부를 이어가기 위해 시작한 작은 공간입니다.
+            </p>
+            <p>
+              나의 일상이 영어가 되는 즐거움을 더 많은 분과 나눌 수 있도록 조금씩 채워가고 있어요.
+            </p>
+          </div>
+          <p className="font-serif italic text-xs sm:text-sm font-medium text-[#448361] dark:text-[#66A884] pt-1">
+            Little by little, every day.
+          </p>
+        </section>
         </div>
       </main>
     </div>

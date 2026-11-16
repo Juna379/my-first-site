@@ -46,20 +46,6 @@ function scrollToSection(key: NavSectionKey) {
 }
 
 export default function TopNav() {
-  const handleContactClick = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      const navOffset = 76;
-      const top =
-        contactSection.getBoundingClientRect().top + window.scrollY - navOffset;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      return;
-    }
-
-    const openBtn = document.getElementById("open-contact-button");
-    openBtn?.click();
-  };
-
   return (
     <nav
       aria-label="상단 내비게이션"
@@ -102,14 +88,7 @@ export default function TopNav() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleContactClick}
-              className="inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-full border border-[#E9E9E7] dark:border-[#373737] bg-[#F7F6F3] dark:bg-[#252525] text-xs font-medium text-[#37352F] dark:text-[#FFFFFFCF] hover:bg-[#F1F1EF] dark:hover:bg-[#2F2F2F] transition cursor-pointer"
-            >
-              <span>문의하기</span>
-            </button>
+          <div className="flex items-center shrink-0">
             <button
               type="button"
               onClick={() => scrollToSection("keyword")}
