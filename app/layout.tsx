@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://candoit30.vercel.app/"),
   title: "친구할까 영어랑",
-  description: "내 하루의 이야기가 가장 생생한 영어 문장이 됩니다",
+  description: "매일 30분, 내 소소한 일상이 가장 확실한 영어 회화가 되는 곳 My Everyday Life, My English Story.",
   openGraph: {
     title: "친구할까 영어랑",
-    description: "내 하루의 이야기가 가장 생생한 영어 문장이 됩니다",
+    description: "매일 30분, 내 소소한 일상이 가장 확실한 영어 회화가 되는 곳 My Everyday Life, My English Story.",
     url: "https://candoit30.vercel.app/",
-    images: ["/tree.jpg"],
+    images: ["/og-coffee.jpg"],
     type: "website",
   },
   verification: {
