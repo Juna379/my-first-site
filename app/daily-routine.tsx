@@ -14,6 +14,11 @@ type ExpressionItem = {
   meaning: string;
 };
 
+type EssayPhraseItem = {
+  expr: string;
+  meaning: string;
+};
+
 type RoutineTheme = {
   id: string;
   chipLabel: string;
@@ -21,8 +26,10 @@ type RoutineTheme = {
   dialogues: DialogueLine[];
   essayKo: string;
   essayEn: string;
+  essayPhrases?: EssayPhraseItem[];
   expressions: ExpressionItem[];
   missionEn: string;
+  missionKo?: string;
 };
 
 const PRESET_THEMES: Record<string, RoutineTheme> = {
@@ -303,9 +310,27 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
       },
     ],
     essayKo:
-      "창밖으로 내리는 빗소리를 들으며 따뜻한 차를 마십니다. 흐린 날씨가 주는 특유의 아늑함이 마음에 여유를 채워줍니다.",
+      "창밖으로 내리는 빗소리를 들으며 따뜻한 차를 마십니다. 흐린 날씨가 주는 특유의 아늑함이 마음을 한결 편안하게 해줍니다.",
     essayEn:
-      "Listening to the sound of rain outside with a warm cup of tea brings quiet comfort to my morning.",
+      "I listen to the sound of the rain outside while I drink a warm cup of tea. The cozy feeling of a cloudy day makes me feel relaxed.",
+    essayPhrases: [
+      {
+        expr: "listen to the sound of ~",
+        meaning: "~의 소리를 듣다",
+      },
+      {
+        expr: "while I drink ~",
+        meaning: "~을 마시는 동안",
+      },
+      {
+        expr: "the cozy feeling of ~",
+        meaning: "~ 특유의 아늑한 느낌",
+      },
+      {
+        expr: "make me feel relaxed",
+        meaning: "나를 편안하게 해주다",
+      },
+    ],
     expressions: [
       {
         num: "1)",
@@ -324,6 +349,7 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
       },
     ],
     missionEn: "Listening to the rain brings quiet comfort to my morning.",
+    missionKo: "빗소리를 들으면 아침에 조용한 여유가 찾아옵니다.",
   },
   snow: {
     id: "snow",
@@ -1308,6 +1334,28 @@ export default function DailyRoutine() {
             <p className="text-sm sm:text-[15px] font-medium leading-relaxed text-[#37352F] dark:text-[#FFFFFFCF]">
               &ldquo;{currentTheme.essayEn}&rdquo;
             </p>
+            {currentTheme.essayPhrases && currentTheme.essayPhrases.length > 0 && (
+              <div className="pt-3 mt-2 border-t border-[#E9E9E7] dark:border-[#2F2F2F] space-y-2">
+                <span className="block text-xs font-semibold text-[#787774] dark:text-[#9B9A97]">
+                  핵심 표현 정리
+                </span>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-[#37352F] dark:text-[#FFFFFFCF]">
+                  {currentTheme.essayPhrases.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 leading-relaxed"
+                    >
+                      <span className="font-semibold text-[#37352F] dark:text-[#FFFFFFCF]">
+                        • {item.expr}
+                      </span>
+                      <span className="text-[#787774] dark:text-[#9B9A97]">
+                        : {item.meaning}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
@@ -1408,6 +1456,11 @@ export default function DailyRoutine() {
             {playingText === currentTheme.missionEn ? "재생 중 🔊" : "듣기 🔊"}
           </button>
         </div>
+        {currentTheme.missionKo && (
+          <p className="text-xs sm:text-sm text-[#787774] dark:text-[#9B9A97] leading-relaxed">
+            {currentTheme.missionKo}
+          </p>
+        )}
         <p className="text-xs text-[#787774] dark:text-[#9B9A97]">
           (소리 내어 3번 읽어보세요! 입술 근육이 기억합니다.)
         </p>
