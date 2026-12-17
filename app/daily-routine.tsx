@@ -101,18 +101,18 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
     dialogues: [
       {
         speaker: "A",
-        en: "Happy birthday! I made hot seaweed soup for you.",
-        ko: "(생일 축하해! 따뜻하게 미역국을 끓였어.)",
+        en: "Happy birthday! I made warm seaweed soup for you.",
+        ko: "(생일 축하해! 널 위해 따뜻한 미역국을 끓였어.)",
       },
       {
         speaker: "B",
         en: "Wow, it smells amazing! You really didn't have to.",
-        ko: "(와, 냄새 정말 좋다! 뭘 이런 걸 다 준비했어.)",
+        ko: "(와, 냄새 정말 좋다! 뭘 이렇게까지 준비했어.)",
       },
       {
         speaker: "A",
         en: "Make a wish before you blow out the candles.",
-        ko: "(촛불 끄기 전에 소원부터 빌어봐.)",
+        ko: "(촛불 끄기 전에 소원부터 빌어.)",
       },
       {
         speaker: "B",
@@ -141,18 +141,18 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
     expressions: [
       {
         num: "1)",
-        expr: "Happy birthday!",
-        meaning: "생일 축하해!",
+        expr: "It smells amazing!",
+        meaning: "냄새가 정말 좋다!",
       },
       {
         num: "2)",
         expr: "You really didn't have to.",
-        meaning: "이러지 않아도 되는데 / 뭘 이런 걸 다 준비했어",
+        meaning: "이렇게까지 안 해도 됐는데.",
       },
       {
         num: "3)",
-        expr: "seaweed soup",
-        meaning: "미역국 (make seaweed soup: 미역국을 끓이다)",
+        expr: "Make a wish.",
+        meaning: "소원을 빌어.",
       },
     ],
     missionEn:
