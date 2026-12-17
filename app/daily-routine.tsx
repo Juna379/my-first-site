@@ -63,6 +63,16 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
       "따뜻한 커피 한 잔과 짧은 산책이 나의 하루를 완성합니다. 소소한 순간도 특별한 이야기가 됩니다.",
     essayEn:
       "A warm cup of coffee and a short walk make my day complete. Even small moments become special stories.",
+    essayPhrases: [
+      {
+        expr: "make my day complete",
+        meaning: "나의 하루를 완성하다",
+      },
+      {
+        expr: "small moments",
+        meaning: "소소한 순간들",
+      },
+    ],
     expressions: [
       {
         num: "1)",
@@ -82,6 +92,7 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
     ],
     missionEn:
       "It's a perfect day for a quiet walk with a warm cup of coffee.",
+    missionKo: "따뜻한 커피 한 잔과 함께 조용히 산책하기 딱 좋은 날입니다.",
   },
   birthday: {
     id: "birthday",
