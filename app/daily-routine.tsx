@@ -97,7 +97,7 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
   birthday: {
     id: "birthday",
     chipLabel: "🎂 남편/가족 생일 파티",
-    step1Title: "A Special Birthday Dinner - 남편/가족 생일 파티",
+    step1Title: "A Special Birthday Dinner - 특별한 생일 저녁",
     dialogues: [
       {
         speaker: "A",
@@ -121,9 +121,23 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
       },
     ],
     essayKo:
-      "정성껏 끓인 미역국 한 그릇과 작은 케이크로 따뜻한 생일 저녁을 보냈습니다. 가족의 웃음소리가 집 안을 가득 채웁니다.",
+      "정성껏 끓인 미역국 한 그릇과 작은 케이크로 따뜻한 생일 저녁을 보냈습니다. 가족의 웃음소리가 집 안을 가득 채웠습니다.",
     essayEn:
-      "We had a warm birthday dinner with a bowl of seaweed soup and a small cake. Our family's laughter filled the house.",
+      "We had a warm birthday dinner with a bowl of homemade seaweed soup and a small cake. Our family's laughter filled the house.",
+    essayPhrases: [
+      {
+        expr: "have a warm birthday dinner",
+        meaning: "따뜻한 생일 저녁을 보내다",
+      },
+      {
+        expr: "a bowl of homemade seaweed soup",
+        meaning: "(집에서)정성껏 끓인 미역국 한 그릇",
+      },
+      {
+        expr: "fill the house",
+        meaning: "집 안을 가득 채우다",
+      },
+    ],
     expressions: [
       {
         num: "1)",
@@ -143,6 +157,7 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
     ],
     missionEn:
       "Thank you for making my birthday so warm and special today.",
+    missionKo: "오늘 내 생일을 이렇게 따뜻하고 특별하게 만들어 줘서 고마워.",
   },
   brunch: {
     id: "brunch",
@@ -152,47 +167,63 @@ const PRESET_THEMES: Record<string, RoutineTheme> = {
       {
         speaker: "A",
         en: "What are you in the mood for this morning?",
-        ko: "(오늘 아침에는 뭐 먹고 싶어?)",
+        ko: "(오늘 아침엔 뭐가 먹고 싶어?)",
       },
       {
         speaker: "B",
         en: "How about making some fluffy pancakes and scrambled eggs?",
-        ko: "(폭신한 팬케이크랑 스크램블드에그 만들어 먹는 거 어때?)",
+        ko: "(폭신한 팬케이크와 스크램블드에그를 만들어 먹는 건 어때?)",
       },
       {
         speaker: "A",
         en: "Sounds delicious! I'll brew some fresh coffee right now.",
-        ko: "(맛있겠다! 내가 지금 바로 신선한 커피 내릴게.)",
+        ko: "(맛있겠다! 내가 지금 바로 커피 내릴게.)",
       },
       {
         speaker: "B",
         en: "Lazy weekend mornings like this are the best.",
-        ko: "(이렇게 여유로운 주말 아침이 제일 좋아.)",
+        ko: "(이렇게 느긋한 주말 아침이 정말 최고야.)",
       },
     ],
     essayKo:
-      "느긋하게 일어난 주말 아침, 함께 메뉴를 고르고 브런치를 준비하는 시간이 참 행복합니다. 향긋한 커피 향이 주방에 퍼집니다.",
+      "느긋한 주말 아침, 함께 무엇을 만들지 정하고 브런치를 준비하는 시간이 참 행복합니다. 깊고 풍부한 커피 향이 주방을 가득 채웁니다.",
     essayEn:
-      "On a slow weekend morning, choosing a menu and making brunch together makes me happy. The aroma of fresh coffee fills the kitchen.",
+      "On a lazy weekend morning, deciding what to make and preparing brunch together makes me so happy. The rich aroma of fresh coffee fills the kitchen.",
+    essayPhrases: [
+      {
+        expr: "lazy weekend morning",
+        meaning: "느긋하고 여유로운 주말 아침",
+      },
+      {
+        expr: "deciding what to make",
+        meaning: "무엇을 만들지 정하는 것",
+      },
+      {
+        expr: "rich aroma",
+        meaning: "깊고 풍부한 향",
+      },
+    ],
     expressions: [
       {
         num: "1)",
         expr: "What are you in the mood for?",
-        meaning: "뭐 먹고 싶어? / 무엇이 끌려?",
+        meaning: "뭐가 먹고 싶어?",
       },
       {
         num: "2)",
-        expr: "How about + -ing ~?",
-        meaning: "~하는 게 어때? (가볍게 제안할 때)",
+        expr: "How about ~ing?",
+        meaning: "~하는 건 어때?",
       },
       {
         num: "3)",
-        expr: "brew some fresh coffee",
-        meaning: "신선한 커피를 내리다",
+        expr: "~ are the best.",
+        meaning: "~이 정말 최고야.",
       },
     ],
     missionEn:
       "Lazy weekend mornings with homemade brunch and coffee are the best.",
+    missionKo:
+      "집에서 만든 브런치와 커피가 함께하는(커피를 즐기는) 느긋한 주말 아침이 최고야.",
   },
   dog: {
     id: "dog",
